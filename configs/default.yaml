@@ -1,0 +1,42 @@
+# Model configuration
+model:
+  name: "SAR_EO_VAE"
+  latent_dim: 512
+  image_size: 224
+  num_classes: 10
+
+# Training configuration
+training:
+  batch_size: 32
+  num_epochs: 100
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  scheduler:
+    name: "cosine"
+    warmup_epochs: 5
+
+# Loss weights
+loss:
+  reconstruction_weight: 0.5
+  classification_weight: 1.0
+  ood_weight: 0.3
+
+# Data configuration
+data:
+  train_dir: "train"
+  val_dir: "val"
+  test_dir: "test"
+  label_file: "MAVIC_labels.csv"
+
+# OOD detection
+ood:
+  energy_temperature: 1.0
+  threshold_mode: "fixed"
+  ood_ratio: 0.3  # Expected ratio of OOD samples in val/test
+
+# Long-tail handling
+long_tail:
+  use_focal_loss: true
+  focal_alpha: 0.25
+  focal_gamma: 2.0
+  use_class_weights: true
